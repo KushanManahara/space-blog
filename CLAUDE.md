@@ -161,6 +161,10 @@ its `SKILL.md` directly. This section is a quick reference to the Space-specific
 - Articles are records in `src/lib/content/posts.ts`, newest first at the top of the array, validated
   by `postSchema`. Required: `slug`, `title`, `dek`, `topic`, `publishedAt`, `tags`, `body`; keep
   `likes`/`views`/`commentCount` at 0 (live counts come from the DB). Reading time is derived.
+- **Titles:** Short, catchy, curiosity-driven, natural editorial headlines focused on one sharp insight
+  or story — never misleading clickbait, `Topic: Subtitle` colons, key-value labels, or generic filler
+  ("A Complete Guide", "Everything You Need to Know"). Vary title shapes, keep figures accurate, and
+  leave scope/payoff to `dek`. Full guide: `.claude/skills/tech-blog-writing/references/title-writing.md`.
 - Body block kinds (`articleBlockSchema`): `paragraph`, `heading` (needs a unique `id`), `list`,
   `code` (`runnable: true` only for browser-safe Python with no network/keys), `formula` (KaTeX `tex`),
   `table`, `figure` (interactive Recharts line/area/bar — hover + legend toggles), `mermaid`,
