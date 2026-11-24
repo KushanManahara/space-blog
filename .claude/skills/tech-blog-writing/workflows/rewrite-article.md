@@ -19,7 +19,7 @@ Use when the user wants an existing draft or published post improved, shortened,
 ## Published Space articles
 
 - **Never change the slug or heading `id`s.** Links, anchors, stats and comments depend on them.
-- **Keep the title** unless the user asks for a new one. Titles that use the `Topic: Subtitle` pattern stay.
+- **Keep the title** unless the user asks for a new one. Titles that use the `Topic: Subtitle` pattern stay on published posts. When retitling is requested (or on unpublished drafts), follow [title-writing.md](../references/title-writing.md).
 - **Factual errors get a dated `correction` block** at the point they apply, not a silent edit. Wording, clarity and style fixes can be edited in place.
 - **Rebuild embeddings** (`pnpm embeddings`) after any text change.
 - **Preserve every component's data** (chart values, table cells, code) unless you are correcting it.

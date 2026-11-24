@@ -31,7 +31,7 @@ These apply to every article. The reference files explain each one.
 - **Write prose, not templates.** Let the structure come from the subject. No stock sections, no forced triads, no key-value prose, no summary that repeats the article.
 - **Plain, direct language.** Common words, real subjects doing real verbs, varied sentences, contractions where natural.
 - **Punctuation defaults for prose.** Prefer full stops and commas. Keep em dashes out, semicolons out, and colons, parentheses and quotation marks to the minimum the sentence needs. Code, maths, URLs and quoted output keep their exact syntax.
-- **Titles and headings name the actual idea.** Avoid the `Topic: Subtitle` pattern and generic headings such as "Key benefits" or "Final thoughts".
+- **Short, editorial titles and specific headings.** Write short, catchy, curiosity-driven titles grounded in one sharp insight or story, without clickbait, `Topic: Subtitle` colons, key-value labels, or generic "Complete Guide" / "Everything You Need to Know" filler (see [references/title-writing.md](references/title-writing.md)). Keep statistics and claims factually accurate, vary title shapes, and avoid generic headings such as "Key benefits" or "Final thoughts".
 - **No private data.** Replace personal paths, accounts, hostnames, IDs and tokens with placeholders, and tell the reader they are placeholders.
 - **Verify before you deliver.** Run the editorial checklist and, for Space, the publish pipeline and a render check.
 
@@ -55,6 +55,7 @@ Always read `human-writing-style.md` and `space-publication.md` before working o
 | [references/human-writing-style.md](references/human-writing-style.md)   | What good human writing sounds like, the house voice, and how to produce it. Read this before writing anything.              |
 | [references/editorial-guidelines.md](references/editorial-guidelines.md) | The researched catalogue of generic AI-style patterns, why each one reads as artificial, and before/after fixes.             |
 | [references/article-structure.md](references/article-structure.md)       | Shapes for articles, openings, headings, lists vs paragraphs, endings, titles and deks.                                      |
+| [references/title-writing.md](references/title-writing.md)               | Crafting short, catchy, curiosity-driven editorial headlines without clickbait or `Topic: Subtitle` templates.               |
 | [references/technical-writing.md](references/technical-writing.md)       | Explaining technical subjects progressively, code, maths, trade-offs, domain-specific guidance.                              |
 | [references/research-and-sources.md](references/research-and-sources.md) | Research process, source hierarchy, verification, citations, and the studies behind this skill.                              |
 | [references/editorial-checklist.md](references/editorial-checklist.md)   | The final pass every article must clear, plus a mechanical scan you can run.                                                 |
