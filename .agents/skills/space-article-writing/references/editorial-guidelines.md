@@ -230,21 +230,25 @@ Allowed in code, of course, and in a complex list whose items already contain co
 
 ### 20. Colon titles · Strong
 
-**Looks like:** `Kubernetes: A Complete Guide`, `RAG: Understanding the Fundamentals`, `Project X: What I Learned`.
+**Looks like:** `GTA VI at $3.79B: Records, Trade-Offs, and Lessons`, `Kubernetes: A Complete Guide`, `RAG: Everything You Need to Know`, `Project X: What I Learned`.
 
-**Why:** It's the default shape of generated titles, and it pushes the actual idea after the colon where it's easiest to skip. It also tends to promise completeness ("complete guide", "everything you need to know") the article can't deliver.
+**Why:** `Topic: Subtitle` and key-value-style titles are the default shape of generated headlines. They try to summarize the entire article at once, push the interesting part after the colon, and lean on generic filler ("complete guide", "everything you need to know") that no single post delivers.
 
-**How to avoid:** Write the title as the article's actual claim, question or finding.
+**How to avoid:** Write a short, memorable, curiosity-driven headline built around the article's single sharpest insight, story, or question. Keep figures and claims factually accurate, vary title shapes naturally, and leave the full scope to the `dek`. See [title-writing.md](title-writing.md) for the full title guide.
 
-> **Before:** Activation Functions: Why ReLU Replaced Sigmoid
+> **Before:** GTA VI at $3.79B: Records, Trade-Offs, and Lessons
 >
-> **After:** Why ReLU Replaced Sigmoid in Deep Networks
+> **After:** GTA VI's $3.79 Billion Gamble
+>
+> **Before:** Activation Functions: Everything You Need to Know
+>
+> **After:** Why ReLU Replaced Sigmoid
 >
 > **Before:** Database Indexing: A Complete Guide
 >
-> **After:** How a B-tree Index Turns a Scan into Three Page Reads
+> **After:** Inside a B-Tree Page Split
 
-A colon is acceptable when both halves carry specific information and no shorter form works, or when quoting a proper title. Existing Space posts that use colon titles keep their titles. Don't retitle published work unless asked.
+A colon is acceptable only when quoting an official title that contains one, or when two short halves genuinely cannot be written more cleanly without it. Existing Space posts that use colon titles keep their titles. Don't retitle published work unless asked.
 
 ### 21. Generic headings · Strong
 

@@ -5,7 +5,7 @@ Use when the user wants an editorial and technical critique without modifying fi
 ## Steps
 
 1. **Read top to bottom as the intended reader** without editing; note where clarity, momentum, or voice drops.
-2. **Audit substance and structure** against [article-structure.md](../references/article-structure.md) and [technical-writing.md](../references/technical-writing.md): opening, central idea, progressive explanation, worked numbers, limits, and ending.
+2. **Audit substance, structure, and title** against [article-structure.md](../references/article-structure.md), [title-writing.md](../references/title-writing.md), and [technical-writing.md](../references/technical-writing.md): short editorial title (no `Topic: Subtitle` or generic filler, factually accurate), opening, central idea, progressive explanation, worked numbers, limits, and ending.
 3. **Verify accuracy:** Cross-check key claims via `search_web`, verify calculations via `run_command`, check reference URLs, and flag any unsupported or fabricated detail as a Blocker.
 4. **Audit prose and Space contract:** Run `python3 frontend/.agents/skills/space-article-writing/scripts/scan_post.py <slug>` (for posts in `posts.ts`), check [editorial-guidelines.md](../references/editorial-guidelines.md) for patterns regex cannot catch (uniform rhythm, template structure, superficial commentary), and verify [space-publication.md](../references/space-publication.md) rules.
 5. **Check live rendering** via the `browser` subagent (`Model: "flash"`) when inspecting a live Space draft.

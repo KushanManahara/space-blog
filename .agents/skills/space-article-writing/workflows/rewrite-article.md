@@ -17,7 +17,7 @@ Use when improving, tightening, restructuring, adding inline visuals to, or poli
 ## Rules for already-published Space posts
 
 - **Never change the `slug` or existing heading `id`s** (URLs, anchors, comments, and view counts depend on them).
-- **Keep the existing title** unless the user asks for a new title.
+- **Keep the existing title** unless the user asks for a new title. When retitling is requested (or on unpublished drafts), follow [title-writing.md](../references/title-writing.md).
 - **Factual errors use a dated `correction` block** at the relevant spot rather than a silent edit. Clarity, visual additions, and style edits happen in place.
 - **Always rebuild `public/embeddings.json`** (`pnpm embeddings`) after text edits.
 - **Preserve verified chart, table, and code data** unless correcting an error.

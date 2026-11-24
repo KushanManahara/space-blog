@@ -34,7 +34,7 @@ When two sources disagree, resolve in this order and note how you resolved it:
 - **No black boxes.** Define terms, symbols, tensor shapes, and API contracts before relying on them.
 - **House punctuation for prose.** Prefer full stops and commas. Zero em dashes (`—`) and zero semicolons (`;`) in article prose, deks, captions, callouts, and notes. Keep colons, parentheses, and quotation marks minimal. Code, KaTeX, URLs, and quoted output keep their exact syntax.
 - **Plain text in non-Markdown fields.** Never put `**` or backticks inside captions, figure titles/notes/axis labels, or reference fields. Keep Markdown out of heading text too (the sidebar TOC renders plain text).
-- **Specific titles and headings.** Avoid `Topic: Subtitle` colon titles and generic headings ("Introduction", "Key benefits", "Final thoughts") on new posts. Never change slugs or heading `id`s of already-published posts.
+- **Short, editorial titles and specific headings.** Write short, memorable, curiosity-driven titles focused on the article's sharpest insight or story, without clickbait, `Topic: Subtitle` colons, key-value labels, or generic "Complete Guide" / "Everything You Need to Know" filler (see [references/title-writing.md](./references/title-writing.md)). Keep figures factually accurate, vary title structures naturally, and avoid generic headings ("Introduction", "Key benefits", "Final thoughts"). Never change slugs or heading `id`s of already-published posts.
 - **Privacy.** Replace personal paths, accounts, hostnames, and identifiers with placeholders and tell the reader they are placeholders.
 
 ## Antigravity tool map
@@ -64,6 +64,7 @@ Always read `human-writing-style.md` and `space-publication.md` before drafting 
 - [references/human-writing-style.md](./references/human-writing-style.md) — House voice, ten habits of strong technical writers, contractions, bold restraint, and before/after calibration.
 - [references/editorial-guidelines.md](./references/editorial-guidelines.md) — 27 researched generic/AI-style prose patterns with strength ratings (`Strong`, `Default`, `Optional`) and rewrites.
 - [references/article-structure.md](./references/article-structure.md) — Question-led outlines, article shapes, openings, headings, paragraphs vs. lists, endings, titles, and deks.
+- [references/title-writing.md](./references/title-writing.md) — Crafting short, catchy, curiosity-driven editorial headlines without clickbait or `Topic: Subtitle` templates.
 - [references/technical-writing.md](./references/technical-writing.md) — Progressive explanation, worked numbers, code, maths, trade-offs, and domain-specific notes.
 - [references/research-and-sources.md](./references/research-and-sources.md) — Source hierarchy, verification rules, citations, and research bibliography.
 - [references/interactive-visuals.md](./references/interactive-visuals.md) — Choosing Space blocks, inline concept visuals, Mermaid/Recharts/Pyodide rules, and specs for new interactive blocks.
