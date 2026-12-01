@@ -32,7 +32,7 @@ Follow [article-structure.md](../references/article-structure.md).
 - Choose the shape that fits (mechanism, question, debugging story, comparison, analysis), not a template.
 - Mark where a diagram, chart, table, formula or runnable example will teach better than prose, and where each concept is first introduced so its visual goes there. See [interactive-visuals.md](../references/interactive-visuals.md).
 - For Space, pick the topic, tags and series from [space-publication.md](../references/space-publication.md), and read the series notes if there are any.
-- Draft the title and dek now. Rewrite them at the end.
+- Draft a working title and dek now, then craft 3 to 5 short, varied editorial title candidates at the end following [title-writing.md](../references/title-writing.md) and pick the sharpest accurate one.
 
 ## Stage 4: Write
 

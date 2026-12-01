@@ -313,13 +313,8 @@ export const footerColumns = [
       { label: "Series", href: routes.series },
       { label: "Topics", href: routes.topics },
       { label: "Tags", href: routes.tags },
-      { label: "Corrections", href: routes.corrections },
-      { label: "Reviews", href: routes.reviews },
       { label: "Search", href: routes.search },
       { label: "Saved", href: routes.saved },
-      { label: "About", href: routes.about },
-      { label: "Contact", href: routes.contact },
-      { label: "Privacy", href: routes.privacy },
     ],
   },
   {
@@ -329,13 +324,22 @@ export const footerColumns = [
     links: topics.map((topic) => ({ label: topic.name, href: `/topics/${topic.slug}` })),
   },
   {
-    title: "Elsewhere",
+    title: "Space",
     links: [
-      { label: "GitHub", href: author.github, external: true },
-      { label: "LinkedIn", href: author.linkedin, external: true },
-      { label: "X", href: author.twitter, external: true },
-      { label: "YouTube", href: author.youtube, external: true },
-      { label: "RSS Feed", href: "/rss.xml", external: true },
+      { label: "About", href: routes.about },
+      { label: "Reviews", href: routes.reviews },
+      { label: "Corrections", href: routes.corrections },
+      { label: "Contact", href: routes.contact },
+      { label: "Privacy", href: routes.privacy },
     ],
   },
+] as const;
+
+/** Rendered as an icon row in the footer's bottom bar, so it carries an icon key. */
+export const footerSocials = [
+  { label: "GitHub", href: author.github, icon: "github" },
+  { label: "LinkedIn", href: author.linkedin, icon: "linkedin" },
+  { label: "X", href: author.twitter, icon: "x" },
+  { label: "YouTube", href: author.youtube, icon: "youtube" },
+  { label: "RSS feed", href: "/rss.xml", icon: "rss" },
 ] as const;

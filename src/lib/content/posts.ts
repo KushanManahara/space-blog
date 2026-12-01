@@ -4,6 +4,272 @@ import { postSchema, type Post } from "./schemas";
 
 const parsedPosts = postSchema.array().parse([
   {
+    slug: "will-claude-replace-software-engineers",
+    title: "Will Claude Actually Replace Software Engineers?",
+    dek: "Anthropic's Claude Ship now reviews pull requests, pushes fixes, and approves routine merges under a repo policy file. Look closely at .claude/approvals.yml and its security fine print, and you can see which engineering work shrinks and which stays strictly human.",
+    topic: "Engineering",
+    publishedAt: "2026-11-24",
+    likes: 0,
+    views: 0,
+    commentCount: 0,
+    tags: ["#claude", "#anthropic", "#aiagents", "#engineering", "#devtools", "#career"],
+    coverImage: "/articles/will-claude-replace-software-engineers.png",
+    body: [
+      {
+        kind: "paragraph",
+        html: "On November 23, 2026, Anthropic crossed a line that software teams treated as untouchable just a few months ago. Even in October, Anthropic's own code review write-up stated plainly that approving a pull request was still a human call. With **Claude Ship**, now in beta for GitHub repositories on Team and Enterprise plans, Claude can review a pull request, push fixes for failing checks, and post an approving GitHub review on its own when a repository's policy allows it.",
+      },
+      {
+        kind: "paragraph",
+        html: "That single change immediately raised the question every engineer is asking. If an AI agent can write the patch, run the checks, respond to review comments, and click approve, what is left for the people on the team? The real answer is sitting inside Anthropic's own example configuration file and security documentation, and it is far more specific than either the hype or the dismissal suggests.",
+      },
+      {
+        kind: "heading",
+        id: "why-pull-requests-became-the-bottleneck",
+        level: 2,
+        text: "Why pull requests turned into the bottleneck",
+      },
+      {
+        kind: "paragraph",
+        html: "Writing code has not been the slowest part of shipping software for a while. When an engineer finishes a change, it does not go straight to users. It enters a pull request queue, waits for CI tests to run, waits for a colleague to read the diff, bounces back for fixes or merge conflicts, and waits again for final sign-off.",
+      },
+      {
+        kind: "paragraph",
+        html: "Coding agents blew that queue wide open. Anthropic disclosed in October 2026 that Claude writes roughly 90% of Claude Code's own codebase, and across Anthropic's broader monorepo, landed changes per day climbed from about 2,500 in May to more than 30,000 in September. A twelvefold jump in daily changes hits a fixed number of human reviewers hard. Either pull requests sit untouched for days, or tired engineers start skimming diffs and clicking approve just to clear the backlog.",
+      },
+      {
+        kind: "paragraph",
+        html: "Anthropic measured that exact failure mode internally. Before rolling out its multi-agent review pipeline, only 16% of internal pull requests received substantive review comments. After automated pre-review went live, that share rose to 54%. Once machines generate changes at agent speed, manual line-by-line review stops behaving like a safety net and starts behaving like a traffic jam.",
+      },
+      {
+        kind: "heading",
+        id: "how-claude-ship-splits-the-work",
+        level: 2,
+        text: "How Claude Ship splits review, fixes, and approval",
+      },
+      {
+        kind: "paragraph",
+        html: "Claude Ship pairs one generally available product, **Code Review**, with two public-beta agents, **PR Steward** and **Claude Approvals**, giving each step after a pull request its own scope and guardrails.",
+      },
+      {
+        kind: "image",
+        src: "/articles/claude-ship-three-agent-loop.png",
+        alt: "Anthropic workflow diagram showing a pull request moving through three Claude Ship lanes: Code Review surfaces findings, PR Steward pushes fixes until no issues remain, and Claude Approvals evaluates team policy before marking the pull request ready to merge, with a footer disclaimer noting Claude Ship uses AI and may miss bugs or security vulnerabilities.",
+        caption:
+          "Claude Ship splits the post-PR pipeline into three specialized agents, looping between Code Review and PR Steward before handing the final gate to Claude Approvals.",
+        width: 1600,
+        height: 816,
+      },
+      {
+        kind: "paragraph",
+        html: "Early AI code review bots trained engineers to mute them because they cried wolf on style nits and false alarms. Code Review tackles that noise problem in two passes. First, multiple agents read the pull request alongside the surrounding repository rather than the changed lines alone. Second, a separate verification pass tries to disprove each candidate finding, voting down style complaints and speculative warnings before posting inline comments ranked by severity (`Important`, `Nit`, or `Pre-existing`). Admins can set each repository to `Quick`, `Standard`, or `Deep` depending on what a missed bug costs.",
+      },
+      {
+        kind: "image",
+        src: "/articles/claude-ship-code-review-finding.png",
+        alt: "Inline Claude Code Review comment on src/api/retry.ts flagging that Retry-After can be an HTTP date or missing, turning wait into NaN or 0 and causing immediate back-to-back retries, verified against src/api/sleep.ts line 3 and callers of fetchWithRetry.",
+        caption:
+          "Code Review checks the surrounding codebase before posting. Here it traces a Retry-After parsing bug into src/api/sleep.ts to prove that NaN and 0 both skip the retry delay.",
+        width: 1600,
+        height: 1134,
+      },
+      {
+        kind: "paragraph",
+        html: "Finding a bug still forces someone to switch contexts, reopen the branch, push a commit, and wait for CI again. PR Steward absorbs that mechanical loop. Running inside a cloud session as the Claude GitHub App, it watches labeled pull requests, checks whether review comments or failing CI jobs are real, edits the code and tests, resolves merge conflicts, and pushes commits. After each push, it posts a summary of what changed and the exact commit hash to revert, and teammates can steer it with `@claude` or pause it with `@claude stop`.",
+      },
+      {
+        kind: "image",
+        src: "/articles/claude-ship-pr-steward-fix.png",
+        alt: "GitHub pull request #481 showing Claude PR Steward confirming the Retry-After bug, pushing commit 3f9c2ab to parse both header formats and update retry.test.ts, posting exact revert instructions, and clearing Claude Code Review along with build, lint, and test checks.",
+        caption:
+          "PR Steward verifies a finding, pushes the fix and matching test update, posts revert instructions, and re-runs until review and CI checks turn green.",
+        width: 1600,
+        height: 1400,
+      },
+      {
+        kind: "paragraph",
+        html: "Anthropic draws a hard privilege boundary around PR Steward. In an Anthropic-hosted environment, the service explicitly refuses PR Steward requests to approve a pull request, alter branch protection or check runs, delete a branch, or push tags. Individual developers can also run a local equivalent with `/ship` or `/steward` in Claude Code (v2.1.330 or later). Running `/ship` commits and pushes a branch, opens the pull request, runs local review, and keeps watching for fixes for up to seven days. Because that local watch runs on your own machine with your `gh` and `git` credentials, your terminal session has to stay open in the foreground and your laptop has to stay awake.",
+      },
+      {
+        kind: "table",
+        headers: ["Component", "Availability", "What it handles", "Hard ceiling"],
+        rows: [
+          [
+            "Code Review",
+            "Generally available (Team, Enterprise)",
+            "Cross-repo bug and edge-case review at Quick, Standard, or Deep depth",
+            "Posts ranked inline findings only, never edits code or merges",
+          ],
+          [
+            "PR Steward",
+            "Public beta (Team, Enterprise)",
+            "Fixes failing CI, merge conflicts, and review comments in a cloud session",
+            "Service refuses PR approvals, branch-rule edits, branch deletes, and tags",
+          ],
+          [
+            "Claude Approvals",
+            "Public beta (Team, Enterprise)",
+            "Evaluates `.claude/approvals.yml` rules and posts approving reviews when allowed",
+            "Blocks merges only if required in GitHub branch rules, cannot read CI results",
+          ],
+          [
+            "`/ship` and `/steward`",
+            "Claude Code CLI v2.1.330+",
+            "Commits, opens a PR, runs local review, and tends feedback for up to 7 days",
+            "Runs locally under your credentials, ends when session closes or machine sleeps",
+          ],
+        ],
+        caption:
+          "Division of responsibilities and hard ceilings across Claude Ship's repository agents and local Claude Code commands.",
+      },
+      {
+        kind: "heading",
+        id: "the-policy-file-that-draws-the-line",
+        level: 2,
+        text: "The single file that draws the new human line",
+      },
+      {
+        kind: "paragraph",
+        html: "Code Review and PR Steward speed up the work between commits. Claude Approvals is the piece that changes who holds the merge key. Instead of treating every file in a repository with the same static review count, teams commit a policy file at `.claude/approvals.yml` on the default branch. It behaves like a programmable `CODEOWNERS` file that can inspect changed paths, PR metadata, Code Review verdicts, and custom natural-language classifiers.",
+      },
+      {
+        kind: "paragraph",
+        html: "Anthropic's own example `.claude/approvals.yml` contains just three rules, and those 25 lines explain more about the future of software jobs than a hundred LinkedIn debates.",
+      },
+      {
+        kind: "image",
+        src: "/articles/claude-ship-approvals-policy.png",
+        alt: "Example .claude/approvals.yml policy file with three rules: most code drops from 2 human seats to 1 when Claude Code Review passes, docs/** drops to 0 human seats with Claude approving, and services/billing/** requires 2 non-author humans including 1 from acme/payments with Claude restricted to comments.",
+        caption:
+          "Anthropic's example .claude/approvals.yml encodes a three-tier trust gradient: 0 human seats for docs, 1 seat for routine code after passing AI review, and 2 non-author humans for billing.",
+        width: 1600,
+        height: 1257,
+      },
+      {
+        kind: "paragraph",
+        html: "Read those three rules in order. Under the first rule, ordinary application code (`**` excluding `docs/**`) normally requires two human reviewers. When `claude/code_review = pass` holds, Claude posts an approving review and human seats drop from two to one. That cuts required peer sign-offs in half on routine code.",
+      },
+      {
+        kind: "paragraph",
+        html: "The second rule covers `docs/**`. Once Claude's review passes, `seats` drops to `0` and Claude approves the change by itself. Anthropic illustrated what that looks like in practice with its own team: when a customer noticed that the Analytics API documentation implied an Admin key could fetch Pro and Team usage, a product manager asked Claude Tag whether a fix was underway, had it open the pull request, let Code Review clear it alongside a docs wording check, passed Claude Approvals, and shipped the fix that same evening without pulling an engineer into a sprint queue.",
+      },
+      {
+        kind: "paragraph",
+        html: "Then look at the third rule, `services/billing/**`. Anything touching money locks `claude` to `comments` only, inherits into nested subdirectories, strips out the pull request authors (`!pr/authors`), and demands two independent humans including at least one member of `acme/payments`. There is no AI override anywhere in that block. Even the company selling autonomous pull request approvals does not let an AI approve billing code.",
+      },
+      {
+        kind: "heading",
+        id: "the-catches-in-anthropics-docs",
+        level: 2,
+        text: "The catches written into Anthropic's own docs",
+      },
+      {
+        kind: "paragraph",
+        html: "Anthropic's headline numbers are real enough to take seriously, and narrow enough to examine closely. On the Claude Code team between June and September 2026, merged pull requests more than doubled while the share of changes that had to be reverted dropped by more than 40%. That is Anthropic reporting on its own internal team, running inside a seven-layer safety net that also includes local pre-checks, blocking automated security scans, heavy cross-platform CI, merge queues, employee-first feature flags, staged release channels, and a weekly on-call rotation built for fast rollback. Even Anthropic's own engineers wrote that they want automated circuit breakers to tighten approvals when revert rates climb before pushing more code to zero-human merges.",
+      },
+      {
+        kind: "paragraph",
+        html: "Pairing an agent author with an agent reviewer also introduces failure modes that human teams rarely see. In Anthropic's October engineering post, the team shared a cautionary incident where a CLI pull request went through more than 50 rounds of agent-versus-agent review and fixes overnight before its author stepped in. Running `git blame` on what the reviewer kept flagging showed that about 59% of the code had been sitting there since the very first pass. Agents do not wave off minor nits the way a person does. They push another commit, trigger another full review, and burn tokens in a loop unless you enforce round caps and diff-only re-reviews.",
+      },
+      {
+        kind: "paragraph",
+        html: "The sharpest security warning sits quietly inside Anthropic's GitHub rules documentation for Claude Approvals. Because custom classifiers inspect the pull request itself, Anthropic warns that a pull request author's text can steer a classifier's answer, potentially lowering the approval bar whenever a rule's `if`, `override`, or `reuse` clause depends on a classifier. In plain terms, prompt injection can live inside a PR description or diff comment unless high-risk paths enforce unconditional human rules with no classifier override.",
+      },
+      {
+        kind: "callout",
+        title: "Read the fine print before turning on auto-merge",
+        body: '"Claude Ship uses AI and may miss bugs, security vulnerabilities, or other issues." Anthropic prints this disclaimer directly on its workflow diagram and docs. Its Approvals guide also flags three easy misconfigurations: `seats: 1` lets the PR author satisfy the seat unless `!pr/authors` is set, `claude: approves` without a `claude/code_review = pass` check approves without running any review, and pairing GitHub auto-merge with `seats: 0` merges changes with zero human eyes.',
+      },
+      {
+        kind: "paragraph",
+        html: "Operational limits narrow who can adopt this today too. Claude Ship works only on GitHub under Team and Enterprise plans, and it is unavailable to organizations using Zero Data Retention, HIPAA configurations, or customer-managed encryption keys (Claude Approvals also cannot start under FERPA or Access Transparency). Billing runs on separate token usage credits rather than flat per-seat pricing, with no default spend cap on PR Steward until an admin sets one. Claude Approvals bills for classifier runs and triggered Code Reviews even while running in observe mode, and disabling usage credits in Organization settings does not stop active agents until an owner turns off Approvals, PR Steward, and Code Review in that exact order.",
+      },
+      {
+        kind: "heading",
+        id: "what-gets-replaced-and-what-gets-harder",
+        level: 2,
+        text: "What actually gets replaced, and what gets harder",
+      },
+      {
+        kind: "paragraph",
+        html: "So will Claude replace software engineers? **It is replacing coders far faster than it is replacing engineers**, and the boundary between those two jobs is moving upward every quarter.",
+      },
+      {
+        kind: "paragraph",
+        html: "Look at what compresses immediately under tools like Claude Ship. Translating clear specs into routine code, chasing flaky lint checks, rebasing merge conflicts at midnight, shipping documentation edits, and providing a second rubber-stamp approval on straightforward pull requests all shrink sharply. Early in the AI coding wave, many senior developers assumed junior implementation work would vanish while senior code review remained untouchable. Cutting standard code from two human approvers to one and documentation to zero breaks that assumption. A senior title built mostly on skimming routine diffs is just as exposed as a junior role built mostly on typing boilerplate.",
+      },
+      {
+        kind: "image",
+        src: "/articles/claude-ship-engineering-shift.svg",
+        alt: "Three-column diagram mapping software engineering tasks across blast radius: Agent-first (seats: 0) for docs and mechanical fixes, Shared loop (seats: 1) for standard product code where humans audit evidence, and Human-gated (seats: 2+) for billing, auth, security, CI pipelines, architecture, evals, and production ownership.",
+        caption:
+          "Automation absorbs low-blast-radius execution and routine review first, pushing human responsibility toward system design, risk policy, verification, and accountability.",
+        width: 800,
+        height: 370,
+      },
+      {
+        kind: "paragraph",
+        html: "At the same time, look at what Anthropic's own engineers still have to own even with Claude writing 90% of their codebase. Nobody automates deciding whether a feature should exist at all. Because agents make starting a pull request nearly free, teams produce more plausible-looking work that should simply be closed early before it bloats the product. Architecture that sets patterns other code will copy, high-blast-radius domains like billing, authentication, installers, and CI workflows, and turning real production incidents into daily evaluation suites all stay human work.",
+      },
+      {
+        kind: "paragraph",
+        html: "Even the job of reviewing changes shape. Instead of reading 400 lines of syntax to spot a missing null check, the engineer audits evidence: which commands ran, what the test output actually proved, what the automated checks could not see, and whether the policy file itself has loopholes. And when something breaks in production at 3 a.m., a bot cannot hold the pager, decide whether to roll back a migration, or answer to customers. Whoever lands the change still owns the blast radius.",
+      },
+      {
+        kind: "paragraph",
+        html: "The quietest unsolved problem is how new engineers grow inside this setup. Code review used to double as apprenticeship because reading teammates' diffs built a shared mental model of the system. Anthropic admits that nobody on the Claude Code team holds the whole codebase in their head anymore, relying instead on on-demand module explainers and open working channels. That works when experienced engineers already know what questions to ask. Whether teams can still train the next generation of people capable of writing `.claude/approvals.yml` and auditing billing systems, once the routine pull requests disappear, is the question no automated merge check can answer.",
+      },
+      {
+        kind: "references",
+        title: "References",
+        items: [
+          {
+            label: "Introducing Claude Ship",
+            href: "https://claude.com/resources/articles/introducing-claude-ship",
+            source: "Anthropic (Nov 23, 2026)",
+            note: "Official launch announcement covering Code Review, PR Steward, Claude Approvals, /ship, the Analytics API docs workflow, and Enterprise promotional credits.",
+          },
+          {
+            label: "Claude Ship documentation",
+            href: "https://code.claude.com/docs/en/claude-ship",
+            source: "Claude Code Docs",
+            note: "Architecture overview, rollout order, plan eligibility, compliance exclusions, billing structure, and shutdown sequence.",
+          },
+          {
+            label: "How the Claude Code team does code review",
+            href: "https://claude.dev/blog/solving-code-review-at-anthropic/",
+            source: "Addy Osmani, Morgan Westlee Lunt, and Qing Wang (Oct 15, 2026)",
+            note: "Internal metrics (~90% Claude-written code, 2,500 to 30,000+ daily monorepo changes, >2x merged PRs, >40% revert drop, 16% to 54% substantive comments, and the 50-round loop incident).",
+          },
+          {
+            label: "Claude Approvals and your GitHub rules",
+            href: "https://code.claude.com/docs/en/approvals-github-rules",
+            source: "Claude Code Docs",
+            note: "Security boundaries covering zero-human merge conditions, author seat rules, merge queues, and pull request text steering classifier verdicts.",
+          },
+          {
+            label: "Get a pull request ready with /ship and /steward",
+            href: "https://code.claude.com/docs/en/ship-command",
+            source: "Claude Code Docs",
+            note: "Local CLI prerequisites (v2.1.330+), 7-day watch lifecycle, foreground/awake requirements, and local credential security boundaries.",
+          },
+          {
+            label: "What PR Steward can access",
+            href: "https://code.claude.com/docs/en/pr-steward-security",
+            source: "Claude Code Docs",
+            note: "Cloud session model, Claude GitHub App permissions, and explicit service-level refusals on approvals, branch rules, branch deletes, and tags.",
+          },
+          {
+            label: "Code Review costs and usage",
+            href: "https://code.claude.com/docs/en/code-review-costs",
+            source: "Claude Code Docs",
+            note: "Token-based usage credit billing, review frequency triggers, pilot spend estimation, and monthly spend limits.",
+          },
+        ],
+      },
+    ],
+  },
+  {
     slug: "gta-vi-records-engineering-and-lessons",
     title: "The $3.79 Billion Day Rockstar Spent 13 Years Building",
     dek: "Grand Theft Auto VI made $3.79 billion on day one, pushed DE-CIX to 33.03 Tbps, and tied Ocarina of Time at 99 on Metacritic on consoles alone. Here is how RAGE 9 got there, what funded the 13-year wait, and what builders can take from it.",

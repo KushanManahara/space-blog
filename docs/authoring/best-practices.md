@@ -5,6 +5,7 @@ The full editorial standard lives in the project skill at [`.claude/skills/tech-
 ## Writing
 
 - Write like a knowledgeable person explaining something to a curious peer. Clear beats clever.
+- Write short, catchy, curiosity-driven editorial titles focused on one sharp insight or story — avoid `Topic: Subtitle` colons, key-value labels, clickbait, and generic phrases like "A Complete Guide" or "Everything You Need to Know". Vary title structures naturally, keep figures accurate, and let the `dek` carry the scope (see [`title-writing.md`](../../.claude/skills/tech-blog-writing/references/title-writing.md)).
 - Open with the concrete moment, number or question at the heart of the piece. Do not announce what the article will cover.
 - Build from first principles with zero black boxes: explain why concepts exist, how mechanisms work internally, and every symbol or step in a derivation rather than assuming prior knowledge.
 - Ensure self-contained completeness: finish the core topic thoroughly without leaving knowledge gaps or unexplained jumps. For series articles, preserve established terminology, running examples, and continuity documented in `deep-learning-series-memory.md` (or the relevant series notes).
@@ -69,7 +70,7 @@ Sliders and simulations do not exist as blocks yet. If an article needs one, add
 
 ## Pre-publish checklist
 
-- [ ] Title specific, dek states the payoff, topic matches its description, tags reused where possible
+- [ ] Title short, curiosity-driven, and factually accurate (no `Topic: Subtitle` or "complete guide"); dek states the payoff; topic matches its description; tags reused where possible
 - [ ] Every heading has a unique `id`
 - [ ] No Markdown inside captions, figure notes or reference fields
 - [ ] `figure` `xKey` differs from every series key, tables have matching row lengths

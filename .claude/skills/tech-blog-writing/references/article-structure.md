@@ -93,14 +93,15 @@ Don't:
 
 ## Titles and deks
 
-**Title.** Specific to this article's idea, finding or question. Accurate, never clickbait. Avoid the `Topic: Subtitle` pattern by default (see [editorial-guidelines.md](editorial-guidelines.md#20-colon-titles--strong)).
+**Title.** Short, catchy, curiosity-driven, and natural — written like a human editorial headline, never misleading clickbait. Focus on the article's sharpest insight, story, or tension rather than trying to explain the whole piece in the headline. Avoid `Topic: Subtitle` patterns, unnecessary colons, key-value labels, and generic filler like "A Complete Guide" or "Everything You Need to Know". Vary title structures naturally and keep every figure or claim factually accurate. See [title-writing.md](title-writing.md) for the full guide and examples.
 
-| Avoid                               | Prefer                                                          |
-| ----------------------------------- | --------------------------------------------------------------- |
-| Docker Networking: A Complete Guide | Why Two Containers Can't See Each Other Until You Add a Network |
-| Understanding Transformers          | What Attention Actually Computes, One Matrix at a Time          |
-| rclone: Lessons Learned             | rclone Said 100% Transferred. Nothing Had Moved.                |
+| Avoid                                              | Prefer                                           |
+| -------------------------------------------------- | ------------------------------------------------ |
+| GTA VI at $3.79B: Records, Trade-Offs, and Lessons | GTA VI's $3.79 Billion Gamble                    |
+| Docker Networking: A Complete Guide                | Why Two Containers Can't See Each Other          |
+| Understanding Transformer Attention Mechanisms     | What Attention Actually Computes                 |
+| rclone: Lessons Learned                            | rclone Said 100% Transferred. Nothing Had Moved. |
 
-Titles over 52 characters drop the " · Space" suffix in the browser tab, so the full title is what shows in search results. Keep the important words early.
+Titles over 52 characters drop the " · Space" suffix in the browser tab, so the full title is what shows in search results. Keep titles concise and put the strongest words early.
 
-**Dek** (the summary line under the title, also the meta description). One or two sentences that state the article's actual payoff. Concrete, not "In this post you'll learn…".
+**Dek** (the summary line under the title, also the meta description). One or two sentences that state the article's actual scope and payoff so the title doesn't have to. Concrete, not "In this post you'll learn…".

@@ -30,7 +30,7 @@ Follow [article-structure.md](../references/article-structure.md) and [interacti
 - Pick a natural article shape (mechanism, question, debugging story, comparison, analysis) rather than a boilerplate template.
 - Plan visuals **at each concept's point of introduction** (inline SVG, Recharts `figure`, compact `mermaid`, `formula`, `table`, or `runnable: true` Pyodide Python).
 - Choose `topic` from `src/lib/content/site.ts` descriptions, reuse existing `tags`, and load series memory notes if applicable.
-- Draft title and dek now, then sharpen both after writing.
+- Draft a working title and dek now, then craft 3 to 5 short, varied editorial title candidates at the end following [title-writing.md](../references/title-writing.md) and pick the sharpest accurate one.
 
 ## Stage 4: Write and illustrate
 

@@ -37,7 +37,7 @@ The script checks em dashes, semicolons, Markdown leaks inside plain-text fields
 
 ## Titles, headings, and structure
 
-- [ ] Specific, honest title (avoid `Topic: Subtitle` on new posts; under 52 chars keeps `" · Space"` cleanly in search titles).
+- [ ] Short, memorable, curiosity-driven title without clickbait: focuses on one sharp insight or story, avoids `Topic: Subtitle`, unnecessary colons, key-value labels, and "complete guide" / "everything you need to know" filler, varies structure, and keeps figures accurate (ideally under 52 chars so `" · Space"` fits cleanly; see [title-writing.md](./title-writing.md)).
 - [ ] Dek states the concrete payoff rather than announcing "In this post...".
 - [ ] Sentence-case headings naming what each section actually says; zero Markdown in headings; unique heading `id`s.
 - [ ] Ending adds an implication, limit, rule, or bridge rather than recapping.

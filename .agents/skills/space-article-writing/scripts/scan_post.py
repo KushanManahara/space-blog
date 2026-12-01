@@ -23,6 +23,10 @@ WATCH_RE = re.compile(
 )
 
 KEY_VALUE_BULLET_RE = re.compile(r'^\s*"\*\*[^*]+:?\*\*:?')
+TITLE_FILLER_RE = re.compile(
+    r"\b(a complete guide|complete guide|everything you need to know|deep dive into|lessons learned)\b",
+    re.I,
+)
 
 SKIP_KEYS = {
     "code",
@@ -115,11 +119,28 @@ def main() -> int:
     local_srcs = re.findall(r'(?:coverImage|src):\s*"(/[^"]+)"', post)
     missing_assets = [s for s in local_srcs if not (root / "public" / s.lstrip("/")).exists()]
 
+    # Soft title check (review hints only; published posts keep legacy titles).
+    title_match = re.search(r'^\s*title:\s*"((?:[^"\\]|\\.)*)"', post, re.M)
+    title_notes: list[str] = []
+    title_val = title_match.group(1) if title_match else ""
+    if title_val:
+        if len(title_val) > 52:
+            title_notes.append(f"length {len(title_val)} chars (> 52 drops ' · Space' in browser tab)")
+        if ":" in title_val:
+            title_notes.append("contains ':' (avoid Topic: Subtitle on new posts)")
+        filler = TITLE_FILLER_RE.search(title_val)
+        if filler:
+            title_notes.append(f"generic phrase {filler.group(0)!r}")
+
     body = "\n".join(prose_lines)
     em_dashes = body.count("—")
     semicolons = body.count(";")
 
     print(f"=== Space Editorial Scan: {slug} ===")
+    if title_val:
+        print(f"title ({len(title_val)} chars):       {title_val}")
+        for note in title_notes:
+            print(f"  [title-review] {note}")
     print(f"em dashes in prose:      {em_dashes}")
     print(f"semicolons in prose:     {semicolons}")
     print(f"markdown in plain fields:{len(plain_md_hits)}")

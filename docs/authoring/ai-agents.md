@@ -1,8 +1,13 @@
 # Instructions for AI coding agents
 
-For Claude Code, Codex and any other agent asked to write or edit a Space article. Read this file and [ARTICLE_AUTHORING_GUIDE.md](ARTICLE_AUTHORING_GUIDE.md) before editing content.
+For Claude Code, Antigravity, Codex and any other agent asked to write or edit a Space article. Read this file and [ARTICLE_AUTHORING_GUIDE.md](ARTICLE_AUTHORING_GUIDE.md) before editing content.
 
-For the writing itself (voice, structure, research, and the write, rewrite and review workflows), follow the project skill at [`.claude/skills/tech-blog-writing/SKILL.md`](../../.claude/skills/tech-blog-writing/SKILL.md). Claude Code loads it automatically. Other agents should open that file and follow the workflow it selects.
+For the writing itself (voice, titles, structure, research, and the write, rewrite and review workflows), follow the project skill:
+
+- **Claude Code & Codex:** [`.claude/skills/tech-blog-writing/SKILL.md`](../../.claude/skills/tech-blog-writing/SKILL.md) (Claude Code loads it automatically; Codex opens `SKILL.md` directly per `AGENTS.md`).
+- **Antigravity:** [`.agents/skills/space-article-writing/SKILL.md`](../../.agents/skills/space-article-writing/SKILL.md) (loaded automatically via `.agents/skills/`).
+
+Both skills share the same editorial standards, including [`title-writing.md`](../../.claude/skills/tech-blog-writing/references/title-writing.md) for short, curiosity-driven, human-sounding headlines.
 
 ## Source of truth
 

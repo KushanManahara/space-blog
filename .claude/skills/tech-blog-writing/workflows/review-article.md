@@ -5,7 +5,7 @@ Use when the user wants feedback on a draft without you changing it, or as the q
 ## Steps
 
 1. **Read the whole article once as the intended reader**, without making notes. Then note your overall impression. Was the central idea clear? Where did you lose interest or get confused?
-2. **Check substance** against [article-structure.md](../references/article-structure.md) and [technical-writing.md](../references/technical-writing.md). Look at the opening, the structure, whether the topic is finished for its reader, and the ending.
+2. **Check substance and title** against [article-structure.md](../references/article-structure.md), [title-writing.md](../references/title-writing.md) and [technical-writing.md](../references/technical-writing.md). Look at the title (short, natural, curiosity-driven, accurate, free of `Topic: Subtitle` or generic filler), the opening, the structure, whether the topic is finished for its reader, and the ending.
 3. **Check accuracy.** Verify claims, numbers, code and references (see [research-and-sources.md](../references/research-and-sources.md)). Flag anything fabricated or unsupported as the most serious finding.
 4. **Check language and style** against [editorial-guidelines.md](../references/editorial-guidelines.md). Run the [mechanical scan](../references/editorial-checklist.md#mechanical-scan), then read for the patterns a scan can't find, such as uniform rhythm, template structure and superficial analysis.
 5. **For Space,** check the component rules in [space-publication.md](../references/space-publication.md) (plain-text captions, heading ids, Markdown-free headings) and render the page if you can.

@@ -35,7 +35,7 @@ Run this before delivering any article, and before calling a rewrite or review f
 
 ## Titles and structure
 
-- [ ] **Is the title specific** to this article's idea, and not `Topic: Subtitle` or "complete guide"?
+- [ ] **Is the title short, memorable, and curiosity-driven without clickbait?** Focuses on one sharp insight or story, avoids `Topic: Subtitle`, unnecessary colons, key-value labels, and "complete guide" / "everything you need to know" filler, varies structure, and keeps any figures factually accurate (see [title-writing.md](title-writing.md)).
 - [ ] **Does the dek state the real payoff?**
 - [ ] **Does every heading name what its section says?** No Introduction, Key benefits, Final thoughts and so on. Sentence case.
 - [ ] **Did the structure come from the subject,** not a template?
