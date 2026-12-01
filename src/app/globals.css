@@ -120,16 +120,10 @@
   /* Hairline in brand colour, used on chips and toggles that carry a tint. */
   --color-line-brand: #c7e2fe;
 
-  /* Site chrome. The header's dark glass and the footer's wash are fixed
-     values rather than theme-swapped surfaces (they pair with explicit dark:
-     variants), but they live here with every other colour. */
+  /* Site chrome. The header's dark glass is a fixed value rather than a
+     theme-swapped surface (it pairs with explicit dark: variants), but it
+     lives here with every other colour. */
   --color-chrome-night: #070e22;
-  --color-footer-day-1: #f0f7ff;
-  --color-footer-day-2: #e8f3fe;
-  --color-footer-day-3: #dceefe;
-  --color-footer-night-1: #080d1a;
-  --color-footer-night-2: #09152e;
-  --color-footer-night-3: #070f24;
 
   /* Diagonal sheen used by GlareHover. Dimmed for dark surfaces below. */
   --glare-tint: rgba(255, 255, 255, 0.55);
